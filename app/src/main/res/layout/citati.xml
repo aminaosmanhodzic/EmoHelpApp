@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="16dp">
+
+    <LinearLayout
+        android:orientation="vertical"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_horizontal">
+
+        <ImageView
+            android:layout_width="200dp"
+            android:layout_height="200dp"
+            android:src="@drawable/citat1"
+            android:scaleType="centerCrop" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="''Ne možete uvijek kontrolisati ono što se dešava spolja, ali uvijek možete kontrolisati ono što se dešava unutra.''"
+            android:textSize="18sp"
+            android:padding="8dp"
+            android:textAlignment="center" />
+
+        <ImageView
+            android:layout_width="200dp"
+            android:layout_height="200dp"
+            android:src="@drawable/citat2"
+            android:scaleType="centerCrop" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="''Ako ne možeš da letiš, trči. Ako ne možeš da trčiš, hodaj. Ako ne možeš hodati, puži, ali nastavi da se krećeš.''"
+            android:textSize="18sp"
+            android:padding="8dp"
+            android:textAlignment="center" />
+
+        <ImageView
+            android:layout_width="200dp"
+            android:layout_height="200dp"
+            android:src="@drawable/citat3"
+            android:scaleType="centerCrop" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="''Ne možete zaustaviti talase, ali možete naučiti da surfate.''"
+            android:textSize="18sp"
+            android:padding="8dp"
+            android:textAlignment="center" />
+
+        <Button
+            android:id="@+id/backButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:backgroundTint="#FF0202"
+            android:text="Nazad" />
+    </LinearLayout>
+</ScrollView>

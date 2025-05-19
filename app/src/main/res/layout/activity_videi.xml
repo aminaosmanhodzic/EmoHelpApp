@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/image1"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <Button
+        android:id="@+id/openVideoButton1"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="80dp"
+        android:layout_marginBottom="16dp"
+        android:backgroundTint="@android:color/holo_blue_light"
+        android:text="Beethoven - Moonlight Sonata"
+        android:textColor="@android:color/white" />
+
+    <Button
+        android:id="@+id/openVideoButton2"
+        android:layout_width="237dp"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp"
+        android:backgroundTint="#3374E5"
+        android:text="Adagio - Johann Sebastian Bach"
+        android:textColor="@android:color/white" />
+
+    <Button
+        android:id="@+id/openVideoButton3"
+        android:layout_width="236dp"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp"
+        android:backgroundTint="#2AC194"
+        android:text="Piano Music"
+        android:textColor="@android:color/white" />
+
+
+    <Button
+        android:id="@+id/openVideoButton4"
+        android:layout_width="239dp"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp"
+        android:backgroundTint="#41DB3C"
+        android:text="Meditation Music"
+        android:textColor="@android:color/white" />
+
+
+    <Button
+        android:id="@+id/openVideoButton5"
+        android:layout_width="239dp"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp"
+        android:backgroundTint="#C133E5"
+        android:text="Help Anxiety Attacks"
+        android:textColor="@android:color/white" />
+
+
+    <Button
+        android:id="@+id/openVideoButton6"
+        android:layout_width="239dp"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp"
+        android:backgroundTint="#A133E5"
+        android:text="Rema, Selena Gomez - Calm Down"
+        android:textColor="@android:color/white" />
+
+
+    <Button
+        android:id="@+id/backButton"
+        android:layout_width="wrap_content"
+        android:layout_height="58dp"
+        android:layout_marginTop="20dp"
+        android:backgroundTint="#E01616"
+        android:text="Back"
+        android:textColor="@android:color/white" />
+
+</LinearLayout>
