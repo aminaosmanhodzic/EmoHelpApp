@@ -7,7 +7,6 @@
     android:padding="16dp"
     tools:context=".PsihologEkranActivity">
 
-    <!-- SEARCH BAR -->
     <EditText
         android:id="@+id/searchEditText"
         android:layout_width="match_parent"
@@ -29,6 +28,7 @@
         android:id="@+id/odjava"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:backgroundTint="#F80707"
+        android:backgroundTint="#000000"
         android:text="Odjavi se" />
+
 </LinearLayout>

@@ -39,10 +39,12 @@ public class PacijentEkranActivity extends AppCompatActivity {
 
         Button btnChat = findViewById(R.id.btnChat);
         btnChat.setOnClickListener(v -> {
-            Intent chatIntent = new Intent(PacijentEkranActivity.this, ChatEkranActivity.class);
-            chatIntent.putExtra("userEmail", "psiholog.1@gmail.com");
+            Intent chatIntent = new Intent(PacijentEkranActivity.this, ChatActivity.class);
+            // POSALJI EMAIL OSOBE S KOJOM PACIJENT ŽELI DA SE DOPISUJE (psihologa)
+            chatIntent.putExtra("pacijentEmail", "psiholog@gmail.com");
             startActivity(chatIntent);
         });
+
 
         Button dnevnikButton = findViewById(R.id.dnevnikButton);
         dnevnikButton.setOnClickListener(v -> {
@@ -71,6 +73,11 @@ public class PacijentEkranActivity extends AppCompatActivity {
         Button videiButton = findViewById(R.id.videiButton);
         videiButton.setOnClickListener(v -> {
             startActivity(new Intent(PacijentEkranActivity.this, VideiActivity.class));
+        });
+
+        Button savjetiButton = findViewById(R.id.savjetiButton);
+        savjetiButton.setOnClickListener(view -> {
+            startActivity(new Intent(PacijentEkranActivity.this, SavjetiActivity.class));
         });
 
 

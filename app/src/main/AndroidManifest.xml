@@ -32,8 +32,6 @@
         <!-- Pacijent i Psiholog -->
         <activity android:name=".PacijentEkranActivity" android:exported="true" />
         <activity android:name=".PsihologEkranActivity" android:exported="true" />
-        <activity android:name=".ChatEkranActivity" android:exported="true" />
-
         <!-- Aktivnosti ostale sve -->
         <activity android:name=".HomePage" android:exported="true" />
         <activity android:name=".LoginActivity" android:exported="true" />
@@ -43,10 +41,13 @@
         <activity android:name=".DnevnikPregledActivity" android:exported="true" />
         <activity android:name=".CitatiActivity" android:exported="true" />
         <activity android:name=".PomocActivity" android:exported="true" />
+        <activity android:name=".SavjetiActivity" android:exported="true"/>
         <activity android:name=".UrediProfilActivity" android:exported="true" />
         <activity android:name=".VideiActivity" android:exported="true" />
         <activity android:name=".Pacijent" android:exported="true"/>
         <activity android:name=".PacijentAdapter" android:exported="true"/>
+        <activity android:name=".ChatActivity" android:exported="true" />
+
 
     </application>
 

@@ -16,8 +16,10 @@ import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.QueryDocumentSnapshot;
 
 import java.text.SimpleDateFormat;
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 
@@ -43,46 +45,57 @@ public class DnevnikPregledActivity extends AppCompatActivity {
         db = FirebaseFirestore.getInstance();
 
         backButton.setOnClickListener(v -> onBackPressed());
-
-        spremiDnevnikButton.setOnClickListener(v -> {
-            String tekst = dnevnikEditText.getText().toString().trim();
-            if (TextUtils.isEmpty(tekst)) {
-                Toast.makeText(this, "Napisite nesto...", Toast.LENGTH_SHORT).show();
-                return;
-            }
-
-            String userId = mAuth.getCurrentUser().getUid();
-            String email = mAuth.getCurrentUser().getEmail();
-
-            if (email == null) {
-                Toast.makeText(this, "Greska", Toast.LENGTH_SHORT).show();
-                return;
-            }
-
-            Map<String, Object> unos = new HashMap<>();
-            unos.put("tekst", tekst);
-            unos.put("vrijeme", Timestamp.now());
-            unos.put("korisnikId", userId);
-            unos.put("email", email);
-
-            db.collection("dnevnik")
-                    .add(unos)
-                    .addOnSuccessListener(documentReference -> {
-                        Toast.makeText(this, "Zapisano.", Toast.LENGTH_SHORT).show();
-                        dnevnikEditText.setText("");
-                    })
-                    .addOnFailureListener(e -> {
-                        Toast.makeText(this, "Greska", Toast.LENGTH_SHORT).show();
-                    });
-        });
-
+        spremiDnevnikButton.setOnClickListener(v -> spremiZapis());
         prikaziHistorijuButton.setOnClickListener(v -> prikaziHistorijuDnevnika());
     }
 
+    private void spremiZapis() {
+        String tekst = dnevnikEditText.getText().toString().trim();
+        if (TextUtils.isEmpty(tekst)) {
+            Toast.makeText(this, "Napišite nešto...", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        if (mAuth.getCurrentUser() == null) {
+            Toast.makeText(this, "Korisnik nije prijavljen.", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        String userId = mAuth.getCurrentUser().getUid();
+        String email = mAuth.getCurrentUser().getEmail();
+
+        if (email == null) {
+            Toast.makeText(this, "Greska: Email nije pronadjen.", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        Map<String, Object> unos = new HashMap<>();
+        unos.put("tekst", tekst);
+        unos.put("vrijeme", Timestamp.now());
+        unos.put("korisnikId", userId);
+        unos.put("email", email);
+
+        db.collection("dnevnik")
+                .add(unos)
+                .addOnSuccessListener(documentReference -> {
+                    Toast.makeText(this, "Zapisano.", Toast.LENGTH_SHORT).show();
+                    dnevnikEditText.setText("");
+                })
+                .addOnFailureListener(e -> {
+                    Toast.makeText(this, "Greska pri spremanju.", Toast.LENGTH_SHORT).show();
+                    Log.e("Firestore", "Greska pri spremanju: ", e);
+                });
+    }
+
     private void prikaziHistorijuDnevnika() {
+        if (mAuth.getCurrentUser() == null) {
+            Toast.makeText(this, "Korisnik nije prijavljen.", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
         String email = mAuth.getCurrentUser().getEmail();
         if (email == null) {
-            Toast.makeText(this, "Nema maila", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "Greska: Email nije pronadjen.", Toast.LENGTH_SHORT).show();
             return;
         }
 
@@ -91,12 +104,29 @@ public class DnevnikPregledActivity extends AppCompatActivity {
                 .get()
                 .addOnSuccessListener(queryDocumentSnapshots -> {
                     if (!queryDocumentSnapshots.isEmpty()) {
+                        List<Map<String, Object>> zapisi = new ArrayList<>();
+
+                        for (QueryDocumentSnapshot doc : queryDocumentSnapshots) {
+                            Map<String, Object> entry = new HashMap<>();
+                            entry.put("tekst", doc.getString("tekst"));
+                            entry.put("vrijeme", doc.getTimestamp("vrijeme"));
+                            zapisi.add(entry);
+                        }
+
+                        // sortiranje hronološki
+                        zapisi.sort((a, b) -> {
+                            Timestamp t1 = (Timestamp) a.get("vrijeme");
+                            Timestamp t2 = (Timestamp) b.get("vrijeme");
+                            return t1.toDate().compareTo(t2.toDate());
+                        });
+
+                        // Kreiranje prikaza
                         StringBuilder historija = new StringBuilder();
                         SimpleDateFormat sdf = new SimpleDateFormat("dd.MM.yyyy HH:mm", Locale.getDefault());
 
-                        for (QueryDocumentSnapshot doc : queryDocumentSnapshots) {
-                            String tekst = doc.getString("tekst");
-                            Timestamp timestamp = doc.getTimestamp("vrijeme");
+                        for (Map<String, Object> entry : zapisi) {
+                            String tekst = (String) entry.get("tekst");
+                            Timestamp timestamp = (Timestamp) entry.get("vrijeme");
                             String datum = timestamp != null ? sdf.format(new Date(timestamp.getSeconds() * 1000)) : "Nepoznat datum";
 
                             historija.append("🕒 ").append(datum).append("\n")
@@ -109,7 +139,7 @@ public class DnevnikPregledActivity extends AppCompatActivity {
                                 .setPositiveButton("Zatvori", null)
                                 .show();
                     } else {
-                        Toast.makeText(this, "Nema zapisa u dnevniku", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(this, "Nema zapisa u dnevniku.", Toast.LENGTH_SHORT).show();
                     }
                 })
                 .addOnFailureListener(e -> {

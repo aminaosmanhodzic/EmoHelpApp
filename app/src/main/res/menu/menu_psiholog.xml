@@ -2,4 +2,6 @@
     <item android:id="@+id/action_view" android:title="Prikaži detalje" />
     <item android:id="@+id/action_dnevnik" android:title="Dnevnik" />
     <item android:id="@+id/action_delete" android:title="Obriši" />
+    <item android:id="@+id/action_chat" android:title="Chat"/>
+
 </menu>

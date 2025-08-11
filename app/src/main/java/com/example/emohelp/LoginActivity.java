@@ -61,7 +61,7 @@ public class LoginActivity extends AppCompatActivity {
                     if (task.isSuccessful()) {
                         FirebaseUser user = mAuth.getCurrentUser();
                         if (user != null) {
-                            if ("psiholog.1@gmail.com".equalsIgnoreCase(user.getEmail())) {
+                            if ("psiholog@gmail.com".equalsIgnoreCase(user.getEmail())) {
                                 startActivity(new Intent(LoginActivity.this, PsihologEkranActivity.class));
                             } else {
                                 startActivity(new Intent(LoginActivity.this, PacijentEkranActivity.class));

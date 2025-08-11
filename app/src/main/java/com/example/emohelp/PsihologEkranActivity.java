@@ -17,6 +17,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
+import com.google.firebase.firestore.Query;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -97,12 +98,10 @@ public class PsihologEkranActivity extends AppCompatActivity {
     private void filtrirajPacijente(String query) {
         List<Pacijent> filtrirani = new ArrayList<>();
 
-
         if (query.isEmpty()) {
             pacijentList.clear();
             pacijentList.addAll(sviPacijenti);
         } else {
-
             for (Pacijent p : sviPacijenti) {
                 String ime = p.getIme().toLowerCase();
                 if (ime.startsWith(query.toLowerCase())) {
@@ -116,24 +115,34 @@ public class PsihologEkranActivity extends AppCompatActivity {
         pacijentAdapter.notifyDataSetChanged();
     }
 
-
     private void showPopupMenu(Pacijent pacijent, View anchorView) {
         PopupMenu popupMenu = new PopupMenu(this, anchorView);
         popupMenu.getMenuInflater().inflate(R.menu.menu_psiholog, popupMenu.getMenu());
+
         popupMenu.setOnMenuItemClickListener(item -> {
-            if (item.getItemId() == R.id.action_view) {
+            int id = item.getItemId();
+            if (id == R.id.action_view) {
                 showPatientDetails(pacijent);
                 return true;
-            } else if (item.getItemId() == R.id.action_dnevnik) {
+            } else if (id == R.id.action_dnevnik) {
                 showDnevnik(pacijent);
                 return true;
-            } else if (item.getItemId() == R.id.action_delete) {
+            } else if (id == R.id.action_chat) {
+                openChatWithPacijent(pacijent);
+                return true;
+            } else if (id == R.id.action_delete) {
                 confirmDeletePacijent(pacijent);
                 return true;
             }
             return false;
         });
         popupMenu.show();
+    }
+    private void openChatWithPacijent(Pacijent pacijent) {
+        Intent intent = new Intent(this, ChatActivity.class);
+        intent.putExtra("pacijentEmail", pacijent.getEmail());
+        intent.putExtra("pacijentIme", pacijent.getIme() + " " + pacijent.getPrezime());
+        startActivity(intent);
     }
 
     private void showPatientDetails(Pacijent pacijent) {
@@ -182,23 +191,34 @@ public class PsihologEkranActivity extends AppCompatActivity {
                 });
     }
 
-
     private void showDnevnik(Pacijent pacijent) {
         db.collection("dnevnik")
                 .whereEqualTo("email", pacijent.getEmail())
                 .get()
                 .addOnSuccessListener(queryDocumentSnapshots -> {
                     if (!queryDocumentSnapshots.isEmpty()) {
-                        StringBuilder dnevnikText = new StringBuilder();
+                        List<DocumentSnapshot> docs = new ArrayList<>(queryDocumentSnapshots.getDocuments());
 
-                        for (DocumentSnapshot doc : queryDocumentSnapshots) {
+                        // Lokalno sortiranje po "vrijeme" polju - rastuće (starije prve)
+                        docs.sort((d1, d2) -> {
+                            com.google.firebase.Timestamp t1 = d1.getTimestamp("vrijeme");
+                            com.google.firebase.Timestamp t2 = d2.getTimestamp("vrijeme");
+                            if (t1 == null && t2 == null) return 0;
+                            if (t1 == null) return 1; // ako nema vremena, ide na kraj
+                            if (t2 == null) return -1;
+                            return t1.toDate().compareTo(t2.toDate());
+                        });
+
+                        StringBuilder dnevnikText = new StringBuilder();
+                        java.text.SimpleDateFormat sdf = new java.text.SimpleDateFormat("dd.MM.yyyy HH:mm", java.util.Locale.getDefault());
+
+                        for (DocumentSnapshot doc : docs) {
                             String tekst = doc.getString("tekst");
                             String emailAutora = doc.getString("email");
                             com.google.firebase.Timestamp vrijeme = doc.getTimestamp("vrijeme");
 
                             String datumIVreme = "Nepoznato vrijeme";
                             if (vrijeme != null) {
-                                java.text.SimpleDateFormat sdf = new java.text.SimpleDateFormat("dd.MM.yyyy HH:mm");
                                 datumIVreme = sdf.format(vrijeme.toDate());
                             }
 
@@ -219,7 +239,8 @@ public class PsihologEkranActivity extends AppCompatActivity {
                     }
                 })
                 .addOnFailureListener(e -> {
-                    Toast.makeText(this, "Greska: ", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(this, "Greška: " + e.getMessage(), Toast.LENGTH_LONG).show();
+                    android.util.Log.e("Firestore", "Greška pri čitanju dnevnika", e);
                 });
     }
 

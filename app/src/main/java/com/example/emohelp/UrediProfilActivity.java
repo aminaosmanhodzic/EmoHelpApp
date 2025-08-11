@@ -103,7 +103,7 @@ public class UrediProfilActivity extends AppCompatActivity {
                             novaLozinkaEditText.setText("");
                         })
                         .addOnFailureListener(e -> {
-                            Toast.makeText(UrediProfilActivity.this, "Greška pri promjeni lozinke: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+                            Toast.makeText(UrediProfilActivity.this, "Greška: " + e.getMessage(), Toast.LENGTH_SHORT).show();
                         });
             }
         });
